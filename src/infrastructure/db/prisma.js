@@ -1,0 +1,23 @@
+// src/infrastructure/db/prisma.js
+//
+// PrismaClient singleton — the ONLY place in the entire codebase where
+// PrismaClient is instantiated. Import this singleton everywhere that
+// needs Prisma access instead of calling `new PrismaClient()` directly.
+//
+// Singleton pattern prevents connection pool exhaustion in long-running
+// Node processes (and during hot-reloads in development).
+//
+// Reference: SYSTEM_DESIGN.md Section 2 (Folder Structure)
+
+const { PrismaClient } = require('@prisma/client')
+
+const isDevelopment = process.env.NODE_ENV !== 'production'
+
+const prisma = new PrismaClient({
+    log: [
+        { emit: 'stdout', level: 'warn' },
+        { emit: 'stdout', level: 'error' },
+    ],
+})
+
+module.exports = prisma

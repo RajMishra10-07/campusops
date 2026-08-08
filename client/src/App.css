@@ -1,0 +1,12 @@
+/* App.css — Project-level overrides */
+
+/* Ensure html/body fill viewport */
+html, body, #root {
+  height: 100%;
+}
+
+/* Toaster positioning tweak */
+[data-hot-toast-container] {
+  top: 1.25rem !important;
+  right: 1.25rem !important;
+}
